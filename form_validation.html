@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Client Side Form Validation</title>
+    </head>
+    <body>
+        <h1>FORM VALIDATION</h1>
+        <form onsubmit="request_check()">
+            <input id="n" placeholder="Name" required>
+            <input id="e" placeholder="Email" required>
+            <input id="p" type="password" placeholder="Password" required>
+            <button type="submit">Register</button>
+            <p id="msg"> </p>
+        </form>
+        <script>
+            function check() {
+                let n = document.getElementById("n").value;
+                let e = document.getElementById("e").value;
+                let p = document.getElementById("p").value;
+
+                if(n ==" " || e ==" " || p ==" ")
+                    msg.innerHTML="Fill all the Fields";
+                else if(!e.includes("@") || !e.includes("."))
+                    msg.innerHTML="Invalid email";
+                else if(p.length < 6)
+                    msg.innerHTML="Password too short";
+                else
+                    msg.innerHTML="Registration completed succesfully";
+            }
+        </script>
+
+    </body>
+</html>
